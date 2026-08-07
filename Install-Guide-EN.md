@@ -25,7 +25,7 @@ Open **PowerShell** and paste:
 powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/install.ps1 | iex"
 ```
 
-> It downloads the **latest version** and runs the full installer automatically.
+> It downloads the **latest version**, **verifies its SHA-256** against the published checksum and runs the full installer automatically.
 
 ---
 
