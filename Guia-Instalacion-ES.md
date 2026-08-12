@@ -69,7 +69,7 @@ En ejecución, aparece un icono en la bandeja del sistema:
 - **Headset / Fallback / Next switch** — líneas de información con los dispositivos configurados y a qué salida cambiaría AutoSwitch ahora mismo (se refrescan cada 5 s).
 - **AutoSwitch: Enabled / Disabled** — pausar o reanudar el cambio sin salir.
 - **Disable / Enable Audio Enhancements for <auricular>** — activa/desactiva los enhancements de Windows del auricular configurado (aparece una ventana UAC; el menú solo se actualiza si el cambio se verifica).
-- **Reconfigure...** — elegir un nuevo auricular y fallback de los dispositivos de salida actuales de Windows sin reinstalar.
+- **Reconfigure...** — vuelve a ejecutar el asistente de detección sin reinstalar: eliges un nuevo auricular/fallback, apagas y enciendes el auricular, y vuelve a determinar el modo (WindowsEndpoint o LogitechGHub con coincidencia vía G HUB). Si no encuentra un método compatible, la config no se toca.
 - **Exit** — detener AutoSwitch.
 
 ---

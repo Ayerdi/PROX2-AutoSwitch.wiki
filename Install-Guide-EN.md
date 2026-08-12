@@ -69,7 +69,7 @@ Once running, an icon appears in the system tray:
 - **Headset / Fallback / Next switch** — info lines showing the configured devices and which output AutoSwitch would switch to right now (refreshed every 5 s).
 - **AutoSwitch: Enabled / Disabled** — pause or resume switching without quitting.
 - **Disable / Enable Audio Enhancements for <headset>** — toggles the global Windows audio enhancements of the configured headset (a UAC prompt appears; the menu updates only if the change is verified).
-- **Reconfigure...** — pick a new headset and fallback from the current Windows output devices without reinstalling.
+- **Reconfigure...** — re-run the detection wizard without reinstalling: pick a new headset/fallback, turn the headset OFF and back ON, and it re-determines the detection mode (WindowsEndpoint or LogitechGHub with a G HUB PRO X 2 match). If no compatible method is found, the config is left untouched.
 - **Exit** — stop AutoSwitch.
 
 ---

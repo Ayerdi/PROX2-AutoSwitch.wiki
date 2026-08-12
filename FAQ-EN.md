@@ -33,7 +33,7 @@ Two consecutive OFF readings are required (~3 seconds) before switching to the a
 
 ### 🖥️ What can I do from the tray?
 
-See info lines (**Headset / Fallback / Next switch**), pause/resume AutoSwitch (**AutoSwitch: Enabled/Disabled**), **reconfigure** the headset/fallback without reinstalling, **disable/enable the headset's Audio Enhancements** (UAC), and **Exit**.
+See info lines (**Headset / Fallback / Next switch**), pause/resume AutoSwitch (**AutoSwitch: Enabled/Disabled**), **reconfigure** the headset/fallback via the detection wizard (ON→OFF→ON, no reinstall), **disable/enable the headset's Audio Enhancements** (UAC), and **Exit**.
 
 ### 🔄 If a G HUB update breaks it, what do I do?
 
