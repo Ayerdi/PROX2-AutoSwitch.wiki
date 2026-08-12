@@ -1,5 +1,26 @@
 # Install guide — English
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Recommended installation (v1.2.4+)
+
+1. Open the latest **GitHub Release** and download **`Audio-AutoSwitch.zip`**.
+2. Extract the complete ZIP to a normal folder; do not run files from inside the ZIP.
+3. Double-click **`Install.cmd`**.
+4. Pick the headset and fallback output, then complete the **ON → OFF → ON** check.
+5. When setup finishes, power the headset off and on once to confirm the real output switch.
+
+`Install.cmd` only launches the included PowerShell installer; the installation logic remains in the reviewable `.ps1` files. The package also includes **`Verify.cmd`** and **`Uninstall.cmd`**.
+
+### PowerShell alternative
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/install.ps1 | iex"
+```
+
+That bootstrap downloads the latest versioned release and its SHA-256 checksum, verifies the ZIP, and runs the same installer.
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 ## Requirements
 
 - Windows 10/11 x64.

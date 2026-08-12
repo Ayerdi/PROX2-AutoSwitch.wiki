@@ -1,5 +1,16 @@
 # Verificar funcionamiento — Español
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Verificación recomendada (v1.2.4+)
+
+En la carpeta extraída de la release, haz doble clic en **`Verify.cmd`**. Es el lanzador recomendado para ejecutar los diagnósticos incluidos.
+
+Después haz una prueba real: enciende/conecta el auricular y comprueba que Windows lo selecciona; apágalo/desconéctalo y comprueba que, cuando Windows refleje la desconexión y AutoSwitch la confirme, vuelve a la salida alternativa.
+
+El log está en `%LOCALAPPDATA%\\PROX2AutoSwitch\\autoswitch.log`.
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 ## Diagnóstico automático
 
 Desde la carpeta extraída de la release o usando el script instalado:

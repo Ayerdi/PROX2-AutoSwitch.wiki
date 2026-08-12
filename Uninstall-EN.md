@@ -1,5 +1,14 @@
 # Uninstall — English
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Recommended uninstall (v1.2.4+)
+
+In the extracted release folder, double-click **`Uninstall.cmd`**.
+
+`Uninstall.cmd` only launches the included PowerShell uninstaller; it removes the AutoSwitch process, autostart entry, and installed files using the same documented project logic.
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 Run the uninstaller from the installed directory or the release ZIP:
 
 ```powershell

@@ -1,5 +1,20 @@
 # Audio AutoSwitch — Wiki
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Quick start / Inicio rápido (v1.2.4+)
+
+**Recommended / Recomendado:** download `Audio-AutoSwitch.zip` from the latest GitHub Release, extract it to a normal folder, and double-click **`Install.cmd`**.
+
+The same package also includes **`Verify.cmd`** for diagnostics and **`Uninstall.cmd`** for removal. The `.cmd` files are only small launchers; the actual logic remains in the PowerShell scripts included in the release.
+
+PowerShell users can still use the one-command bootstrap:
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/install.ps1 | iex"
+```
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 Audio AutoSwitch automatically changes the Windows default audio output when a supported wireless headset connects or disconnects.
 
 It supports two detection paths:
@@ -53,4 +68,3 @@ Project page: https://ayerdi.github.io/PROX2-AutoSwitch/
 ![Real AutoSwitch tray menu](https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/site/assets/tray-menu.png)
 
 Real example with a Logitech PRO X 2 configured. Device names vary by system. / Ejemplo real con un Logitech PRO X 2 configurado. Los nombres de los dispositivos varían según el equipo.
-

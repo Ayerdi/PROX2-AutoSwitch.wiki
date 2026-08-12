@@ -1,5 +1,26 @@
 # Guía de instalación — Español
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Instalación recomendada (v1.2.4+)
+
+1. Abre la última **GitHub Release** y descarga **`Audio-AutoSwitch.zip`**.
+2. Extrae el ZIP completo a una carpeta normal; no ejecutes archivos desde dentro del ZIP.
+3. Haz doble clic en **`Install.cmd`**.
+4. Elige el auricular y la salida alternativa y completa la comprobación **ON → OFF → ON**.
+5. Al terminar, apaga y enciende el auricular una vez para confirmar el cambio real de salida.
+
+`Install.cmd` solo lanza el instalador PowerShell incluido; la lógica de instalación sigue estando en los `.ps1` revisables. El paquete también incluye **`Verify.cmd`** y **`Uninstall.cmd`**.
+
+### Alternativa para usuarios de PowerShell
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/install.ps1 | iex"
+```
+
+Ese bootstrap descarga la última release versionada y su checksum SHA-256, verifica el ZIP y ejecuta el mismo instalador.
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 ## Requisitos
 
 - Windows 10/11 x64.

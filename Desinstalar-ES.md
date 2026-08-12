@@ -1,5 +1,14 @@
 # Desinstalar — Español
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Desinstalación recomendada (v1.2.4+)
+
+En la carpeta extraída de la release, haz doble clic en **`Uninstall.cmd`**.
+
+`Uninstall.cmd` solo lanza el desinstalador PowerShell incluido; elimina el proceso de AutoSwitch, el inicio automático y los archivos instalados usando la misma lógica documentada del proyecto.
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 Ejecuta el desinstalador incluido en la carpeta de instalación o en el ZIP de la release:
 
 ```powershell

@@ -1,5 +1,16 @@
 # Verify operation — English
 
+<!-- autoswitch-v124-simple-flow:start -->
+## Recommended verification (v1.2.4+)
+
+In the extracted release folder, double-click **`Verify.cmd`**. This is the recommended launcher for the included diagnostics.
+
+Then run a real test: power on/connect the headset and confirm Windows selects it; power it off/disconnect it and confirm that, once Windows reflects the disconnect and AutoSwitch confirms it, output returns to the configured fallback.
+
+The log is at `%LOCALAPPDATA%\\PROX2AutoSwitch\\autoswitch.log`.
+<!-- autoswitch-v124-simple-flow:end -->
+
+
 ## Automatic diagnostics
 
 Run the installed verifier:
