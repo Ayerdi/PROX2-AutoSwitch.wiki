@@ -1,48 +1,60 @@
-# ❓ FAQ
+# Frequently asked questions — English
 
-> Quick answers to the most common questions.
+## Does it only work with Logitech PRO X 2?
 
----
+No. Since v1.2.0, `WindowsEndpoint` supports headsets whose Windows render endpoint reflects the physical state. It was validated with a **Jabra Evolve 65** (`Active` when connected, `Unplugged` when powered off).
 
-### 🛡️ Do I need admin rights?
+PRO X 2 uses the `LogitechGHub` fallback because Windows keeps its endpoint visible even while the physical headset is off.
 
-**No.** Normal operation should not require admin rights. Only toggling **Audio Enhancements** asks for a one-time UAC elevation.
+## Is it universal for every wireless headset?
 
-### 🔌 Can I leave the dongle plugged in?
+No such guarantee is made. It works when:
 
-**Yes.** The LIGHTSPEED dongle can stay plugged in. The signal is based on the **physical headset state**, not the USB connection.
+- Windows exposes a useful state transition, or
+- a supported device-specific provider exists (currently PRO X 2 through G HUB).
 
-### 🧠 How does AutoSwitch know the headset is on?
+If the wizard cannot prove a compatible method, it does not invent one.
 
-It depends on the **DetectionMode** chosen at install:
+## Why can Reconfigure take several seconds?
 
-- **WindowsEndpoint (universal)** — reads the headset's endpoint `State` in Windows (`Active` when on, `Unplugged`/absent when off). No vendor software needed.
-- **LogitechGHub (PRO X 2)** — queries the device battery state in G HUB (`GET /battery/<deviceId>/state`): on → returns a `payload`, off → doesn't.
+Bluetooth/Core Audio can be slow to expose `Active`/`Unplugged`, especially after powering a device back on. The wizard uses bounded polling instead of one fast read.
 
-### 🎧 Does it work with any wireless headset?
+## Can my headset Item ID change?
 
-**It works with any headset whose connection state Windows exposes** (e.g. Jabra Evolve 65, verified `Active ↔ Unplugged`). For headsets Windows cannot see physically (like the PRO X 2), a device-specific provider is needed (G HUB today).
+Yes. It is a machine-local Windows endpoint identifier, not a permanent device identity. Drivers, reinstallations or Bluetooth endpoint recreation can change it.
 
-### ⏱️ Why is there a delay when powering them off?
+Stable v1.2.3 already persists the latest ID observed during Reconfigure. Current `main` adds stricter hardening: if the captured ID disappears, it resolves the Render endpoint using the real `Device Name` + `Name` columns so two outputs from the same device are not confused.
 
-Two consecutive OFF readings are required (~3 seconds) before switching to the alternative output, to avoid flapping on a one-off reading.
+## Can I copy config.json to another PC?
 
-### 🔀 Can I configure more than one alternative output?
+No. It contains endpoint IDs from the current machine.
 
-**No.** The installer captures exactly **two outputs**: headset and alternative.
+## Does it require administrator rights?
 
-### 🖥️ What can I do from the tray?
+Not for normal runtime or output switching. The Windows Audio Enhancements toggle asks for UAC because that operation requires elevation.
 
-See info lines (**Headset / Fallback / Next switch**), pause/resume AutoSwitch (**AutoSwitch: Enabled/Disabled**), **reconfigure** the headset/fallback via the detection wizard (ON→OFF→ON, no reinstall), **disable/enable the headset's Audio Enhancements** (UAC), and **Exit**.
+## What if G HUB is closed?
 
-### 🔄 If a G HUB update breaks it, what do I do?
+In `LogitechGHub` mode the physical state becomes unknown. AutoSwitch should not change output based on a state it cannot confirm.
 
-The WebSocket API is **unofficial** and Logitech can change it. Check `AGENT.md` in the repo to rebuild the mechanism and **open an issue**.
+## What does Unknown mean?
 
-### 📦 Where is the log?
+`Unknown` means the state is not trustworthy: `svcl` error, `Disabled` endpoint, unexpected state, G HUB failure, etc. The policy is **do not switch**.
 
-At `%LOCALAPPDATA%\PROX2AutoSwitch\autoswitch.log`.
+## Why require two OFF readings?
 
-### 🔁 Can I reinstall over an existing installation?
+Debounce. One empty/transient reading should not incorrectly send audio to the fallback.
 
-**Yes.** The installer stops the previous instance, re-captures the current Item IDs and replaces the configuration. It also skips re-downloading `svcl.exe` if it is already installed.
+## Can I change headset without reinstalling?
+
+Yes: tray → **Reconfigure...**. It selects headset/fallback again, validates `ON → OFF → ON`, determines the mode and reloads the worker.
+
+## Where is the log?
+
+```text
+%LOCALAPPDATA%\PROX2AutoSwitch\autoswitch.log
+```
+
+## Which version should I use?
+
+Normal users should use the latest stable GitHub release. If testing a fix that exists only on `main`, check the CHANGELOG **Unreleased** section first.

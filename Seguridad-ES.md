@@ -1,20 +1,37 @@
-# 🔒 Seguridad
+# Seguridad — Español
 
-## ⚠️ API no oficial
+## Modelo de privilegios
 
-El WebSocket de G HUB (`ws://localhost:9010`) **no es una API oficial de Logitech**. Es una interfaz local usada por proyectos de terceros. **Logitech puede cambiarla en futuras versiones** de G HUB.
+- El runtime normal se ejecuta **sin privilegios de administrador**.
+- Cambiar la salida predeterminada no necesita elevación.
+- Cambiar Windows Audio Enhancements lanza un helper puntual con **UAC**, realiza el cambio, verifica el resultado y termina.
 
-> Si el AutoSwitch deja de funcionar tras una actualización, revisa `AGENT.md` del repo para conocer el mecanismo y cómo reconstruirlo.
+## Descargas
 
-## 🔐 Descarga de NirSoft
+El instalador obtiene SoundVolumeCommandLine (`svcl.exe`) desde NirSoft. El ZIP se valida contra un SHA-256 esperado antes de instalarlo. Si NirSoft publica otra versión y cambia el hash, el instalador **falla de forma segura**: no desactives esa comprobación sin verificar primero el hash oficial.
 
-- El instalador descarga `svcl-x64.zip` desde **NirSoft** solo si no está ya instalado.
-- **Verifica su SHA-256** antes de ejecutarlo.
-- Si NirSoft publica una versión nueva, el hash cambia y el instalador **falla de forma segura** (no ejecuta nada).
-- **No desactives esa comprobación.**
+El instalador de una línea descarga la última release y exige también el asset `.sha256` correspondiente antes de extraerla.
 
----
+## Logitech G HUB
 
-## 🛡️ Reportar una vulnerabilidad
+El modo PRO X 2 utiliza un WebSocket local:
 
-Consulta [`SECURITY.md`](https://github.com/Ayerdi/PROX2-AutoSwitch/blob/main/SECURITY.md) del repo.
+```text
+ws://localhost:9010
+```
+
+No es una API pública/oficial de Logitech y puede cambiar en futuras versiones de G HUB. La conexión está limitada por timeouts y un fallo se trata como estado desconocido, no como “auricular apagado”.
+
+## IDs y datos locales
+
+`config.json` contiene `Item ID` de endpoints de audio del **equipo actual**. Son identificadores locales necesarios para apuntar a una salida, no secretos, y no deben copiarse entre máquinas.
+
+El `deviceId` volátil de G HUB no se persiste; se vuelve a descubrir.
+
+El repositorio y las releases no deberían contener GUIDs, tokens ni credenciales específicos de un usuario.
+
+## Política fail-safe
+
+Ante un estado `Unknown`, export CSV inválido, G HUB inaccesible o lectura no fiable, AutoSwitch **no cambia la salida**. Es preferible no actuar a interpretar un fallo como desconexión.
+
+Consulta también [SECURITY.md](https://github.com/Ayerdi/PROX2-AutoSwitch/blob/main/SECURITY.md).

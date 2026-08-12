@@ -1,92 +1,70 @@
-# 🚀 Installation Guide
+# Install guide — English
 
-> Automatically switch your Windows audio output when you connect or disconnect your **wireless headset** (works with any headset Windows can see, and with **Logitech PRO X 2** via G HUB).
+## Requirements
 
----
+- Windows 10/11 x64.
+- PowerShell 5.1 or newer.
+- Internet during installation so NirSoft SoundVolumeCommandLine can be downloaded if not already installed.
+- For **PRO X 2 / LogitechGHub**: Logitech G HUB installed, open and recognizing the headset.
+- Normal runtime does not require administrator rights. The Audio Enhancements toggle uses one-off UAC elevation.
 
-## ✅ Requirements
+## One-click install
 
-| Requirement | Detail |
-|-------------|--------|
-| **Windows** | 10/11 **x64** |
-| **For universal mode** | None — Windows just needs to see the headset endpoint (e.g. Jabra Evolve 65) |
-| **For Logitech PRO X 2** | Logitech G HUB installed, **open** and recognizing the PRO X 2 |
-| **Internet** | Only during install (downloads `svcl.exe` from NirSoft — skipped if already installed) |
-| **PowerShell** | 5.1 or newer |
-
-> **Note:** no admin rights should be required for normal operation. Only toggling **Audio Enhancements** asks for a one-time UAC elevation.
-
----
-
-## ⚡ One-click install
-
-Open **PowerShell** and paste:
+Open PowerShell and run:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/install.ps1 | iex"
 ```
 
-> It downloads the **latest version**, **verifies its SHA-256** against the published checksum and runs the full installer automatically.
+The bootstrap:
 
----
+1. Resolves the latest stable GitHub release.
+2. Downloads exactly one release ZIP and its `.sha256` asset.
+3. Verifies SHA-256 **before** extraction/execution.
+4. Runs the full installer.
+5. Cleans temporary files even on failure.
 
-## 📦 Manual install
+## Setup wizard
 
-1. Download the ZIP of the latest version from [GitHub Releases](https://github.com/Ayerdi/PROX2-AutoSwitch/releases).
-2. Extract the **whole ZIP** to a normal folder. **Don't run from inside the ZIP**.
-3. If Windows blocked the downloaded scripts:
+The installer lists real render endpoints only (`Type=Device`, `Direction=Render`).
 
-```powershell
-Get-ChildItem . -Filter *.ps1 | Unblock-File
-```
+1. Pick the **HEADSET**.
+2. Pick the **FALLBACK** output (for example speakers).
+3. Keep the headset on and follow the `ON → OFF → ON` test.
+4. If Windows reflects `Active ↔ Unplugged/absent`, it configures `WindowsEndpoint`.
+5. If Windows cannot see the physical power-off and you confirm a PRO X 2, it tries `LogitechGHub`.
+6. It actually tests both output switches before finishing.
+7. You can optionally disable Audio Enhancements for the headset.
 
-4. Run:
+If no compatible detection method can be proven, the installer **does not create a questionable setup**.
 
-```powershell
-powershell.exe -ExecutionPolicy Bypass -File ".\Instalar-PROX2-AutoSwitch.ps1"
-```
+## Reconfigure... after installation
 
----
+Use the tray icon to change headset/fallback without reinstalling.
 
-## 🛠️ What the installer does
+The wizard validates `ON → OFF → ON` again. Bluetooth/Core Audio can take several seconds, so waits are bounded but intentionally generous. Stable v1.2.3 added polling and detailed endpoint diagnostics; current `main` additionally hardens recreated Bluetooth endpoints by resolving the real `Device Name` + `Name` columns and persisting the newest `Item ID`.
 
-1. Downloads **SoundVolumeCommandLine** from NirSoft only if it is not already installed, and **verifies its SHA-256** before running it.
-2. Lists the **Windows output devices** and lets you pick the **headset** and the **alternative output (fallback)**.
-3. Checks whether Windows reflects the headset's physical state (it asks you to turn the headset **OFF → ON**):
-   - if Windows shows `Active → Unplugged → Active`, it picks the **universal (WindowsEndpoint)** mode automatically;
-   - if not, and the headset is a **Logitech PRO X 2**, it connects to **G HUB** (`ws://localhost:9010`), lists only PRO X 2 candidates and uses the battery payload;
-   - if nothing works, it **aborts** instead of installing something that can't work.
-4. Captures the **real Item IDs of your current Windows** and **actually tests both switches**.
-5. Offers to **disable the headset's Audio Enhancements** (one UAC prompt).
-6. Copies the runtime, creates an **invisible autostart entry** (`wscript.exe`) and starts AutoSwitch.
+If Reconfigure cannot prove a compatible detection mode, the previous configuration is left untouched.
 
----
+## Install location
 
-## 🖥️ Tray icon
-
-Once running, an icon appears in the system tray:
-
-- **Headset / Fallback / Next switch** — info lines showing the configured devices and which output AutoSwitch would switch to right now (refreshed every 5 s).
-- **AutoSwitch: Enabled / Disabled** — pause or resume switching without quitting.
-- **Disable / Enable Audio Enhancements for <headset>** — toggles the global Windows audio enhancements of the configured headset (a UAC prompt appears; the menu updates only if the change is verified).
-- **Reconfigure...** — re-run the detection wizard without reinstalling: pick a new headset/fallback, turn the headset OFF and back ON, and it re-determines the detection mode (WindowsEndpoint or LogitechGHub with a G HUB PRO X 2 match). If no compatible method is found, the config is left untouched.
-- **Exit** — stop AutoSwitch.
-
----
-
-## ⚠️ Important
-
-- Windows audio `Item ID`s are **not reused** across installs. **Don't copy `config.json` from another machine.**
-- The `dev000000XX` from G HUB isn't persisted either: the runtime keeps the `extendedDisplayName` and discovers the `deviceId` at startup.
-
----
-
-## 📁 Where it installs
-
-```
+```text
 %LOCALAPPDATA%\PROX2AutoSwitch\
 ```
 
-**Autostart:** `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\PRO X 2 AutoSwitch.lnk`
+Important files include:
 
-> The shortcut runs `wscript.exe` → hidden PowerShell. **No console stays visible** at login.
+- `PROX2AutoSwitch.ps1`
+- `config.json`
+- `svcl.exe`
+- `autoswitch.log`
+- `Toggle-AudioEnhancements.ps1`
+- `lib\AutoSwitchCore.psm1`
+
+Autostart uses a shortcut that launches `wscript.exe` so no PowerShell console remains visible.
+
+## Item ID warning
+
+Do not copy `config.json` from another PC. Windows audio `Item ID`s belong to the current machine and can change after drivers, reinstallations or Bluetooth endpoint recreation.
+
+Next: [[Verify operation|Verify-EN]].

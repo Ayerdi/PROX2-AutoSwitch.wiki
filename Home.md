@@ -1,37 +1,49 @@
-# PRO X 2 LIGHTSPEED AutoSwitch — Wiki
+# Audio AutoSwitch — Wiki
 
-> **Cambia automáticamente la salida de audio de Windows** al encender o apagar tu **auricular inalámbrico**. Funciona con cualquier auricular cuyo estado lo exponga Windows (p. ej. Jabra Evolve 65) y con **Logitech PRO X 2** vía G HUB.
+Audio AutoSwitch automatically changes the Windows default audio output when a supported wireless headset connects or disconnects.
 
-## 🌐 Español
+It supports two detection paths:
 
-- **Conectados/encendidos** → salida de los auriculares
-- **Desconectados/apagados** → salida alternativa (altavoces)
-- Icono de bandeja: activar/pausar AutoSwitch y deshabilitar/habilitar Audio Enhancements
-- Corre en segundo plano, **sin ventana de PowerShell**
+- **WindowsEndpoint** — generic mode for headsets whose Windows render endpoint reflects the physical state (`Active` ↔ `Unplugged`/absent). Validated with a **Jabra Evolve 65**.
+- **LogitechGHub** — fallback for the **Logitech PRO X 2 LIGHTSPEED**, whose endpoint remains visible to Windows while the physical headset is off.
 
-| Página | Descripción |
-|--------|-------------|
-| [🚀 Guía de instalación (ES)](Guia-Instalacion-ES) | Requisitos, instalación en un clic y manual |
-| [✅ Comprobar que funciona (ES)](Verificar-ES) | Verificador y prueba manual |
-| [🗑️ Desinstalar (ES)](Desinstalar-ES) | Eliminar por completo |
-| [🔒 Seguridad (ES)](Seguridad-ES) | API no oficial y verificación SHA-256 |
-| [❓ FAQ (ES)](FAQ-ES) | Preguntas frecuentes |
+## Current versions
 
-## 🌍 English
+- **Latest stable:** [v1.2.3](https://github.com/Ayerdi/PROX2-AutoSwitch/releases/tag/v1.2.3)
+- **Current main:** includes additional **Unreleased** hardening for Bluetooth endpoints that are recreated with a different Windows `Item ID`.
 
-- **Connected / powered on** → headset output
-- **Disconnected / powered off** → alternative output (speakers)
-- Tray icon: enable/pause AutoSwitch and disable/enable Audio Enhancements
-- Runs in the background, **no PowerShell window**
+The stable v1.2.3 added bounded polling to `Reconfigure...`, detailed endpoint diagnostics and persistence of the latest observed Bluetooth endpoint ID. Current `main` further hardens the recreated-ID fallback by matching the real `svcl` identity columns `Device Name` + `Name`.
 
-| Page | Description |
-|------|-------------|
-| [🚀 Installation guide (EN)](Install-Guide-EN) | Requirements, one-click and manual install |
-| [✅ Verify it works (EN)](Verify-EN) | Verifier and manual test |
-| [🗑️ Uninstall (EN)](Uninstall-EN) | Full removal |
-| [🔒 Security (EN)](Security-EN) | Unofficial API and SHA-256 check |
-| [❓ FAQ (EN)](FAQ-EN) | Frequently asked questions |
+## What you can do from the tray
 
----
+- See the configured headset and fallback output.
+- Pause/resume AutoSwitch.
+- **Reconfigure...** without reinstalling: choose another headset/fallback and re-detect `WindowsEndpoint` or `LogitechGHub`.
+- Enable/disable Windows Audio Enhancements for the configured headset (one-off UAC elevation).
+- Exit AutoSwitch.
 
-**Repo**: [github.com/Ayerdi/PROX2-AutoSwitch](https://github.com/Ayerdi/PROX2-AutoSwitch) · **Site**: [ayerdi.github.io/PROX2-AutoSwitch](https://ayerdi.github.io/PROX2-AutoSwitch/)
+## Documentation
+
+### Español
+
+- [[Guía de instalación|Guia-Instalacion-ES]]
+- [[Verificar funcionamiento|Verificar-ES]]
+- [[Preguntas frecuentes|FAQ-ES]]
+- [[Seguridad|Seguridad-ES]]
+- [[Desinstalar|Desinstalar-ES]]
+
+### English
+
+- [[Install guide|Install-Guide-EN]]
+- [[Verify operation|Verify-EN]]
+- [[FAQ|FAQ-EN]]
+- [[Security|Security-EN]]
+- [[Uninstall|Uninstall-EN]]
+
+## Important model
+
+Windows audio `Item ID`s are **machine-local identifiers**, not portable configuration. They can change after reinstalling Windows/drivers or when Windows recreates a Bluetooth endpoint. Do not copy `config.json` between PCs.
+
+The G HUB `deviceId` is also volatile and is never persisted; the runtime resolves the current PRO X 2 by its display name.
+
+Project page: https://ayerdi.github.io/PROX2-AutoSwitch/

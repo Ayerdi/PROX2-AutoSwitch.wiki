@@ -1,58 +1,59 @@
-# ✅ Verify it works
+# Verify operation — English
 
-## 🔍 Verifier
+## Automatic diagnostics
 
-Run from the package:
-
-```powershell
-powershell.exe -ExecutionPolicy Bypass -File ".\Verificar-PROX2-AutoSwitch.ps1"
-```
-
-Or use the **installed copy**:
+Run the installed verifier:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PROX2AutoSwitch\Verificar-PROX2-AutoSwitch.ps1"
 ```
 
-It checks the install directory, the runtime, the logic module, the config, `svcl.exe`, the autostart shortcut, the running process, G HUB reachability (Logitech mode), and prints the current **DetectionMode**, the headset's endpoint state and the enhancements state.
+It checks configuration, detection mode, endpoints and Audio Enhancements state.
 
----
+## Normal manual test
 
-## 🧪 Manual test
+1. Power on/connect the headset.
+2. Wait a few seconds. Some Bluetooth devices take longer after reconnecting.
+3. Windows should select the headset.
+4. Power it off/disconnect it.
+5. Once Windows reflects disconnect and two consecutive runtime checks confirm it, Windows should select the fallback.
+6. Power it on again and verify the headset is selected again.
 
-| Step | Action | Expected result |
-|------|--------|-----------------|
-| 1 | **Power on / connect** the headset | — |
-| 2 | Wait **~1–2 seconds** | Windows selects the **headset** |
-| 3 | **Power off / disconnect** it | — |
-| 4 | Wait **~3 seconds** (2 checks) | Windows selects the **alternative output** |
+The runtime requires two consecutive OFF readings to avoid switching on a one-off bad reading.
 
-> Two consecutive OFF readings are required before treating the headset as disconnected, to avoid flapping on a one-off reading. An **unknown** state never switches the output.
+## Reconfigure test
 
----
+After changing headset/mode through **Reconfigure...**:
 
-## 🖥️ Tray
+1. Complete the wizard's `ON → OFF → ON` cycle.
+2. Confirm the tray shows the new headset/fallback.
+3. Perform another normal `OFF → ON` cycle.
+4. Choose **Exit**, start AutoSwitch again and repeat `OFF → ON`.
+5. Inspect `config.json`: `DetectionMode` should match the selected path (`WindowsEndpoint` or `LogitechGHub`).
 
-- **Headset / Fallback / Next switch** — info lines (refreshed every 5 s).
-- **AutoSwitch: Enabled / Disabled** — pause/resume.
-- **Disable / Enable Audio Enhancements** — toggles the configured headset (UAC), label updates only after a verified change.
-- **Reconfigure...** — re-run the detection wizard (ON→OFF→ON) to change headset/fallback and mode without reinstalling.
-- **Exit** — stops the tray and the polling worker.
+This exact flow was hardware-validated with **PRO X 2 → Jabra Evolve 65**, worker config reload, process restart and another OFF/ON cycle.
 
----
+## Live log
 
-## 📄 Log
-
-```
-%LOCALAPPDATA%\PROX2AutoSwitch\autoswitch.log
+```powershell
+Get-Content "$env:LOCALAPPDATA\PROX2AutoSwitch\autoswitch.log" -Wait -Tail 40
 ```
 
-**Expected example:**
+Useful entries:
 
 ```text
-PRO X 2 AutoSwitch started (mode WindowsEndpoint).
-Tray configured; message pump active.
-Worker started (mode WindowsEndpoint).
-Output changed -> 2- Jabra Evolve 65 — Auriculares
-Output changed -> High Definition Audio Device — Altavoces AMAZON
+Reconfigure wizard: ON=Connected OFF=Disconnected ON=Connected (...)
+Reconfigured: headset=... fallback=... mode=WindowsEndpoint
+Config reloaded (reconfigure).
+Output changed -> ...
 ```
+
+On timeout, current diagnostics log the last observed state and the endpoints/IDs visible in `svcl`.
+
+## If switching does not happen
+
+- Confirm AutoSwitch is **Enabled** in the tray.
+- `WindowsEndpoint`: verify Windows really exposes `Active ↔ Unplugged/absent`.
+- PRO X 2: verify G HUB is open and recognizes the headset.
+- Run `Reconfigure...` if Windows recreated/changed the endpoint.
+- Do not hand-edit GUIDs except for advanced diagnostics.

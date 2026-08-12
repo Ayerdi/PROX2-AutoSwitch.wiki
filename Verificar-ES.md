@@ -1,58 +1,59 @@
-# ✅ Comprobar que funciona
+# Verificar funcionamiento — Español
 
-## 🔍 Verificador
+## Diagnóstico automático
 
-Ejecuta desde el paquete:
-
-```powershell
-powershell.exe -ExecutionPolicy Bypass -File ".\Verificar-PROX2-AutoSwitch.ps1"
-```
-
-O usa la **copia instalada**:
+Desde la carpeta extraída de la release o usando el script instalado:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PROX2AutoSwitch\Verificar-PROX2-AutoSwitch.ps1"
 ```
 
-Comprueba el directorio de instalación, el runtime, el módulo de lógica, la config, `svcl.exe`, el acceso directo de inicio, el proceso en ejecución, la accesibilidad de G HUB (modo Logitech), y muestra el **DetectionMode** actual, el estado del endpoint del auricular y el estado de los enhancements.
+Comprueba la configuración, el modo de detección, los endpoints y el estado de Audio Enhancements.
 
----
+## Prueba manual normal
 
-## 🧪 Prueba manual
+1. Enciende/conecta el headset.
+2. Espera unos segundos. Algunos Bluetooth tardan más después de reconectar.
+3. Windows debe seleccionar el headset.
+4. Apágalo/desconéctalo.
+5. Cuando Windows refleje la desconexión y dos comprobaciones consecutivas la confirmen, debe cambiar al fallback.
+6. Vuelve a encenderlo y verifica que regresa al headset.
 
-| Paso | Acción | Resultado esperado |
-|------|--------|--------------------|
-| 1 | **Enciende / conecta** el auricular | — |
-| 2 | Espera **~1–2 segundos** | Windows selecciona los **auriculares** |
-| 3 | **Apágalo / desconéctalo** | — |
-| 4 | Espera **~3 segundos** (2 comprobaciones) | Windows selecciona la **salida alternativa** |
+El runtime exige dos lecturas OFF consecutivas para evitar cambios por una lectura puntual incorrecta.
 
-> Se requieren **dos lecturas OFF consecutivas** antes de considerar el auricular desconectado, para evitar cambios falsos por una lectura puntual. Un estado **desconocido** nunca cambia la salida.
+## Prueba de Reconfigure
 
----
+Después de cambiar headset o modo desde **Reconfigure...**:
 
-## 🖥️ Bandeja
+1. Completa el ciclo `ON → OFF → ON` del wizard.
+2. Comprueba que el menú muestra el headset/fallback nuevos.
+3. Haz `OFF → ON` una vez más en uso normal.
+4. Pulsa **Exit**, vuelve a iniciar AutoSwitch y repite `OFF → ON`.
+5. Revisa `config.json`: el `DetectionMode` debe ser coherente (`WindowsEndpoint` o `LogitechGHub`).
 
-- **Headset / Fallback / Next switch** — líneas de información (se refrescan cada 5 s).
-- **AutoSwitch: Enabled / Disabled** — pausar/reanudar.
-- **Disable / Enable Audio Enhancements** — activa/desactiva el auricular configurado (UAC), la etiqueta solo se actualiza tras un cambio verificado.
-- **Reconfigure...** — vuelve a ejecutar el asistente de detección (ON→OFF→ON) para cambiar auricular/fallback y modo sin reinstalar.
-- **Exit** — detiene la bandeja y el worker de polling.
+Este flujo se validó físicamente con **PRO X 2 → Jabra Evolve 65**, recarga del worker, reinicio y nuevo OFF/ON.
 
----
+## Log en vivo
 
-## 📄 Log
-
-```
-%LOCALAPPDATA%\PROX2AutoSwitch\autoswitch.log
+```powershell
+Get-Content "$env:LOCALAPPDATA\PROX2AutoSwitch\autoswitch.log" -Wait -Tail 40
 ```
 
-**Ejemplo esperado:**
+Entradas útiles:
 
 ```text
-PRO X 2 AutoSwitch started (mode WindowsEndpoint).
-Tray configured; message pump active.
-Worker started (mode WindowsEndpoint).
-Output changed -> 2- Jabra Evolve 65 — Auriculares
-Output changed -> High Definition Audio Device — Altavoces AMAZON
+Reconfigure wizard: ON=Connected OFF=Disconnected ON=Connected (...)
+Reconfigured: headset=... fallback=... mode=WindowsEndpoint
+Config reloaded (reconfigure).
+Output changed -> ...
 ```
+
+Si hay timeout, el diagnóstico moderno registra el último estado y los endpoints/IDs visibles en `svcl`.
+
+## Si no cambia de salida
+
+- Confirma que AutoSwitch está **Enabled** en la bandeja.
+- `WindowsEndpoint`: comprueba que Windows realmente cambia `Active ↔ Unplugged/ausente`.
+- PRO X 2: confirma que G HUB está abierto y reconoce el auricular.
+- Ejecuta `Reconfigure...` si Windows ha recreado/cambiado el endpoint.
+- No edites GUIDs a mano salvo diagnóstico avanzado.
