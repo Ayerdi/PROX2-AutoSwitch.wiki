@@ -33,8 +33,10 @@ Comprueba el directorio de instalación, el runtime, el módulo de lógica, la c
 
 ## 🖥️ Bandeja
 
+- **Headset / Fallback / Next switch** — líneas de información (se refrescan cada 5 s).
 - **AutoSwitch: Enabled / Disabled** — pausar/reanudar.
 - **Disable / Enable Audio Enhancements** — activa/desactiva el auricular configurado (UAC), la etiqueta solo se actualiza tras un cambio verificado.
+- **Reconfigure...** — cambiar auricular/fallback sin reinstalar.
 - **Exit** — detiene la bandeja y el worker de polling.
 
 ---

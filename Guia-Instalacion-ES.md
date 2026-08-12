@@ -66,8 +66,10 @@ powershell.exe -ExecutionPolicy Bypass -File ".\Instalar-PROX2-AutoSwitch.ps1"
 
 En ejecución, aparece un icono en la bandeja del sistema:
 
+- **Headset / Fallback / Next switch** — líneas de información con los dispositivos configurados y a qué salida cambiaría AutoSwitch ahora mismo (se refrescan cada 5 s).
 - **AutoSwitch: Enabled / Disabled** — pausar o reanudar el cambio sin salir.
 - **Disable / Enable Audio Enhancements for <auricular>** — activa/desactiva los enhancements de Windows del auricular configurado (aparece una ventana UAC; el menú solo se actualiza si el cambio se verifica).
+- **Reconfigure...** — elegir un nuevo auricular y fallback de los dispositivos de salida actuales de Windows sin reinstalar.
 - **Exit** — detener AutoSwitch.
 
 ---

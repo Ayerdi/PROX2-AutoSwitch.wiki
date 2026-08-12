@@ -33,7 +33,7 @@ Se requieren **dos lecturas OFF consecutivas** (~3 segundos) antes de cambiar a 
 
 ### 🖥️ ¿Qué puedo hacer desde la bandeja?
 
-Pausar/reanudar AutoSwitch (**AutoSwitch: Enabled/Disabled**), **deshabilitar/habilitar los Audio Enhancements del auricular** (UAC) y **salir**.
+Ver líneas de información (**Headset / Fallback / Next switch**), pausar/reanudar AutoSwitch (**AutoSwitch: Enabled/Disabled**), **reconfigurar** el auricular/fallback sin reinstalar, **deshabilitar/habilitar los Audio Enhancements del auricular** (UAC) y **salir**.
 
 ### 🔄 Si actualizo G HUB y deja de funcionar, ¿qué hago?
 

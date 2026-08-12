@@ -33,8 +33,10 @@ It checks the install directory, the runtime, the logic module, the config, `svc
 
 ## 🖥️ Tray
 
+- **Headset / Fallback / Next switch** — info lines (refreshed every 5 s).
 - **AutoSwitch: Enabled / Disabled** — pause/resume.
 - **Disable / Enable Audio Enhancements** — toggles the configured headset (UAC), label updates only after a verified change.
+- **Reconfigure...** — change headset/fallback without reinstalling.
 - **Exit** — stops the tray and the polling worker.
 
 ---
