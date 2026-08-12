@@ -57,3 +57,10 @@ Si hay timeout, el diagnóstico moderno registra el último estado y los endpoin
 - PRO X 2: confirma que G HUB está abierto y reconoce el auricular.
 - Ejecuta `Reconfigure...` si Windows ha recreado/cambiado el endpoint.
 - No edites GUIDs a mano salvo diagnóstico avanzado.
+
+
+## Captura del menú de bandeja
+
+![Real AutoSwitch tray menu](https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/site/assets/tray-menu.png)
+
+Ejemplo real con un Logitech PRO X 2 configurado. Los nombres del auricular y del fallback dependen de cada equipo.

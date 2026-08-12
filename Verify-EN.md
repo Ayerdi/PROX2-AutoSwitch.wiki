@@ -57,3 +57,10 @@ On timeout, current diagnostics log the last observed state and the endpoints/ID
 - PRO X 2: verify G HUB is open and recognizes the headset.
 - Run `Reconfigure...` if Windows recreated/changed the endpoint.
 - Do not hand-edit GUIDs except for advanced diagnostics.
+
+
+## Tray menu screenshot
+
+![Real AutoSwitch tray menu](https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/site/assets/tray-menu.png)
+
+Real example with a Logitech PRO X 2 configured. Headset and fallback names vary from system to system.
