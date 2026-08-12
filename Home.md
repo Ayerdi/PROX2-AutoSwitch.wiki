@@ -1,11 +1,12 @@
 # PRO X 2 LIGHTSPEED AutoSwitch — Wiki
 
-> **Cambia automáticamente la salida de audio de Windows** al encender o apagar tus **Logitech PRO X 2 Lightspeed**.
+> **Cambia automáticamente la salida de audio de Windows** al encender o apagar tu **auricular inalámbrico**. Funciona con cualquier auricular cuyo estado lo exponga Windows (p. ej. Jabra Evolve 65) y con **Logitech PRO X 2** vía G HUB.
 
 ## 🌐 Español
 
-- **Encendidos** → salida de los auriculares
-- **Apagados** → salida alternativa (altavoces)
+- **Conectados/encendidos** → salida de los auriculares
+- **Desconectados/apagados** → salida alternativa (altavoces)
+- Icono de bandeja: activar/pausar AutoSwitch y deshabilitar/habilitar Audio Enhancements
 - Corre en segundo plano, **sin ventana de PowerShell**
 
 | Página | Descripción |
@@ -18,8 +19,9 @@
 
 ## 🌍 English
 
-- **Powered on** → headset output
-- **Powered off** → alternative output (speakers)
+- **Connected / powered on** → headset output
+- **Disconnected / powered off** → alternative output (speakers)
+- Tray icon: enable/pause AutoSwitch and disable/enable Audio Enhancements
 - Runs in the background, **no PowerShell window**
 
 | Page | Description |

@@ -6,7 +6,7 @@
 
 ### 🛡️ Do I need admin rights?
 
-**No.** Normal operation should not require admin rights.
+**No.** Normal operation should not require admin rights. Only toggling **Audio Enhancements** asks for a one-time UAC elevation.
 
 ### 🔌 Can I leave the dongle plugged in?
 
@@ -14,21 +14,26 @@
 
 ### 🧠 How does AutoSwitch know the headset is on?
 
-It queries the device battery state in G HUB (`GET /battery/<deviceId>/state`):
-- **Powered on** → returns a `payload`
-- **Powered off** → doesn't
+It depends on the **DetectionMode** chosen at install:
+
+- **WindowsEndpoint (universal)** — reads the headset's endpoint `State` in Windows (`Active` when on, `Unplugged`/absent when off). No vendor software needed.
+- **LogitechGHub (PRO X 2)** — queries the device battery state in G HUB (`GET /battery/<deviceId>/state`): on → returns a `payload`, off → doesn't.
+
+### 🎧 Does it work with any wireless headset?
+
+**It works with any headset whose connection state Windows exposes** (e.g. Jabra Evolve 65, verified `Active ↔ Unplugged`). For headsets Windows cannot see physically (like the PRO X 2), a device-specific provider is needed (G HUB today).
 
 ### ⏱️ Why is there a delay when powering them off?
 
-Two consecutive empty responses are required (~3 seconds) before switching to the alternative output, to avoid flapping on a one-off G HUB response.
-
-### 🎧 Does it work with other Logitech headsets?
-
-**Not guaranteed.** The battery pattern was verified on the **PRO X 2** on **2026-08-07**. The installer auto-matches devices whose name contains "PRO X 2".
+Two consecutive OFF readings are required (~3 seconds) before switching to the alternative output, to avoid flapping on a one-off reading.
 
 ### 🔀 Can I configure more than one alternative output?
 
 **No.** The installer captures exactly **two outputs**: headset and alternative.
+
+### 🖥️ What can I do from the tray?
+
+Pause/resume AutoSwitch (**AutoSwitch: Enabled/Disabled**), **disable/enable the headset's Audio Enhancements** (UAC), and **Exit**.
 
 ### 🔄 If a G HUB update breaks it, what do I do?
 
@@ -40,4 +45,4 @@ At `%LOCALAPPDATA%\PROX2AutoSwitch\autoswitch.log`.
 
 ### 🔁 Can I reinstall over an existing installation?
 
-**Yes.** The installer stops the previous instance, re-captures the current Item IDs and replaces the configuration.
+**Yes.** The installer stops the previous instance, re-captures the current Item IDs and replaces the configuration. It also skips re-downloading `svcl.exe` if it is already installed.

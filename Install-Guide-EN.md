@@ -1,6 +1,6 @@
 # 🚀 Installation Guide
 
-> Switch your Windows audio output when you power your **Logitech PRO X 2 Lightspeed** on or off.
+> Automatically switch your Windows audio output when you connect or disconnect your **wireless headset** (works with any headset Windows can see, and with **Logitech PRO X 2** via G HUB).
 
 ---
 
@@ -9,11 +9,12 @@
 | Requirement | Detail |
 |-------------|--------|
 | **Windows** | 10/11 **x64** |
-| **Logitech G HUB** | Installed, **open** and recognizing the PRO X 2 |
-| **Internet** | Only during install (downloads `svcl.exe` from NirSoft) |
+| **For universal mode** | None — Windows just needs to see the headset endpoint (e.g. Jabra Evolve 65) |
+| **For Logitech PRO X 2** | Logitech G HUB installed, **open** and recognizing the PRO X 2 |
+| **Internet** | Only during install (downloads `svcl.exe` from NirSoft — skipped if already installed) |
 | **PowerShell** | 5.1 or newer |
 
-> **Note:** no admin rights should be required.
+> **Note:** no admin rights should be required for normal operation. Only toggling **Audio Enhancements** asks for a one-time UAC elevation.
 
 ---
 
@@ -31,16 +32,15 @@ powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubuserconte
 
 ## 📦 Manual install
 
-1. Install **Logitech G HUB** and confirm it detects the **PRO X 2**.
-2. Download the ZIP of the latest version from [GitHub Releases](https://github.com/Ayerdi/PROX2-AutoSwitch/releases).
-3. Extract the **whole ZIP** to a normal folder. **Don't run from inside the ZIP**.
-4. If Windows blocked the downloaded scripts:
+1. Download the ZIP of the latest version from [GitHub Releases](https://github.com/Ayerdi/PROX2-AutoSwitch/releases).
+2. Extract the **whole ZIP** to a normal folder. **Don't run from inside the ZIP**.
+3. If Windows blocked the downloaded scripts:
 
 ```powershell
 Get-ChildItem . -Filter *.ps1 | Unblock-File
 ```
 
-5. Run:
+4. Run:
 
 ```powershell
 powershell.exe -ExecutionPolicy Bypass -File ".\Instalar-PROX2-AutoSwitch.ps1"
@@ -50,11 +50,25 @@ powershell.exe -ExecutionPolicy Bypass -File ".\Instalar-PROX2-AutoSwitch.ps1"
 
 ## 🛠️ What the installer does
 
-1. Downloads **SoundVolumeCommandLine** from NirSoft and **verifies its SHA-256** before running it.
-2. Connects to **G HUB** (`ws://localhost:9010`) and **locates the PRO X 2**.
-3. Asks you to select the **headset** and the **alternative output** as defaults.
+1. Downloads **SoundVolumeCommandLine** from NirSoft only if it is not already installed, and **verifies its SHA-256** before running it.
+2. Lists the **Windows output devices** and lets you pick the **headset** and the **alternative output (fallback)**.
+3. Checks whether Windows reflects the headset's physical state (it asks you to turn the headset **OFF → ON**):
+   - if Windows shows `Active → Unplugged → Active`, it picks the **universal (WindowsEndpoint)** mode automatically;
+   - if not, and the headset is a **Logitech PRO X 2**, it connects to **G HUB** (`ws://localhost:9010`), lists only PRO X 2 candidates and uses the battery payload;
+   - if nothing works, it **aborts** instead of installing something that can't work.
 4. Captures the **real Item IDs of your current Windows** and **actually tests both switches**.
-5. Copies the runtime, creates an **invisible autostart entry** (`wscript.exe`) and starts AutoSwitch.
+5. Offers to **disable the headset's Audio Enhancements** (one UAC prompt).
+6. Copies the runtime, creates an **invisible autostart entry** (`wscript.exe`) and starts AutoSwitch.
+
+---
+
+## 🖥️ Tray icon
+
+Once running, an icon appears in the system tray:
+
+- **AutoSwitch: Enabled / Disabled** — pause or resume switching without quitting.
+- **Disable / Enable Audio Enhancements for <headset>** — toggles the global Windows audio enhancements of the configured headset (a UAC prompt appears; the menu updates only if the change is verified).
+- **Exit** — stop AutoSwitch.
 
 ---
 

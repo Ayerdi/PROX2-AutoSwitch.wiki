@@ -8,7 +8,7 @@ The G HUB WebSocket (`ws://localhost:9010`) is **not an official Logitech API**.
 
 ## 🔐 NirSoft download
 
-- The installer downloads `svcl-x64.zip` from **NirSoft**.
+- The installer downloads `svcl-x64.zip` from **NirSoft** only if it is not already installed.
 - It **verifies its SHA-256** before running it.
 - If NirSoft ships a new version the hash may change and the installer **fails safely** (runs nothing).
 - **Don't remove that check.**
