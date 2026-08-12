@@ -47,3 +47,10 @@ Windows audio `Item ID`s are **machine-local identifiers**, not portable configu
 The G HUB `deviceId` is also volatile and is never persisted; the runtime resolves the current PRO X 2 by its display name.
 
 Project page: https://ayerdi.github.io/PROX2-AutoSwitch/
+
+## Tray menu / Menú de la bandeja
+
+![Real AutoSwitch tray menu](https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/site/assets/tray-menu.png)
+
+Real example with a Logitech PRO X 2 configured. Device names vary by system. / Ejemplo real con un Logitech PRO X 2 configurado. Los nombres de los dispositivos varían según el equipo.
+
