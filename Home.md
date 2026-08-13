@@ -65,6 +65,6 @@ Project page: https://ayerdi.github.io/PROX2-AutoSwitch/
 
 ## Tray menu / Menú de la bandeja
 
-![Real AutoSwitch tray menu](https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/site/assets/tray-menu.png)
+![Real AutoSwitch tray menu](tray-menu.png)
 
 Real example with a Logitech PRO X 2 configured. Device names vary by system. / Ejemplo real con un Logitech PRO X 2 configurado. Los nombres de los dispositivos varían según el equipo.
