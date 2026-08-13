@@ -72,6 +72,6 @@ On timeout, current diagnostics log the last observed state and the endpoints/ID
 
 ## Tray menu screenshot
 
-![Real AutoSwitch tray menu](tray-menu.png)
+![Real AutoSwitch tray menu](https://raw.githubusercontent.com/wiki/Ayerdi/PROX2-AutoSwitch/tray-menu.png)
 
 Real example with a Logitech PRO X 2 configured. Headset and fallback names vary from system to system.
