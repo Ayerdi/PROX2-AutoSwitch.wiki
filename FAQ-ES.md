@@ -39,7 +39,7 @@ En `LogitechGHub` el estado se considera desconocido y AutoSwitch no debe cambia
 
 ## ¿Qué significa Unknown?
 
-`Unknown` significa que el estado no es fiable: error de `svcl`, endpoint `Disabled`, estado inesperado, fallo de G HUB, etc. La política es **no cambiar nada**.
+`Unknown` significa que el estado no es fiable: error de lectura de Core Audio, endpoint `Disabled`, estado inesperado, fallo de G HUB, etc. La política es **no cambiar nada**.
 
 ## ¿Por qué hacen falta dos lecturas OFF?
 

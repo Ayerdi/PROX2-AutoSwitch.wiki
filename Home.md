@@ -27,7 +27,7 @@ It supports two detection paths:
 - **Latest stable:** [v1.2.3](https://github.com/Ayerdi/PROX2-AutoSwitch/releases/tag/v1.2.3)
 - **Current main:** includes additional **Unreleased** hardening for Bluetooth endpoints that are recreated with a different Windows `Item ID`.
 
-The stable v1.2.3 added bounded polling to `Reconfigure...`, detailed endpoint diagnostics and persistence of the latest observed Bluetooth endpoint ID. Current `main` further hardens the recreated-ID fallback by matching the real `svcl` identity columns `Device Name` + `Name`.
+The stable v1.2.3 added bounded polling to `Reconfigure...`, detailed endpoint diagnostics and persistence of the latest observed Bluetooth endpoint ID. Current `main` further hardens the recreated-ID fallback by matching the real device identity columns `Device Name` + `Name`.
 
 ## What you can do from the tray
 

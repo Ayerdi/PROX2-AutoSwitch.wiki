@@ -8,7 +8,7 @@
 
 ## Downloads
 
-The installer gets SoundVolumeCommandLine (`svcl.exe`) from NirSoft. The ZIP is checked against an expected SHA-256 before installation. If NirSoft publishes another version and the hash changes, installation **fails safely**: do not disable that check without verifying the official hash first.
+The installer downloads the release ZIP from GitHub and checks it against the published SHA-256 before running. If the checksum does not match, installation **fails safely**: do not disable that check.
 
 The one-line bootstrap also downloads the latest release and requires its matching `.sha256` asset before extraction.
 

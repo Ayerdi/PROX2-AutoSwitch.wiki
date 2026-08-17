@@ -59,7 +59,7 @@ Config reloaded (reconfigure).
 Output changed -> ...
 ```
 
-On timeout, current diagnostics log the last observed state and the endpoints/IDs visible in `svcl`.
+On timeout, current diagnostics log the last observed state and the endpoints/IDs visible in the Core Audio enumeration.
 
 ## If switching does not happen
 

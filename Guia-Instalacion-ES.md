@@ -25,7 +25,7 @@ Ese bootstrap descarga la última release versionada y su checksum SHA-256, veri
 
 - Windows 10/11 x64.
 - PowerShell 5.1 o superior.
-- Internet durante la instalación para obtener SoundVolumeCommandLine de NirSoft si todavía no está instalado.
+- Internet durante la instalación (descarga los assets del instalador desde GitHub).
 - Para **PRO X 2 / LogitechGHub**: Logitech G HUB instalado, abierto y reconociendo el auricular.
 - No hacen falta permisos de administrador para el funcionamiento normal. El cambio de Audio Enhancements sí muestra UAC.
 
@@ -77,7 +77,7 @@ Ahí encontrarás, entre otros:
 
 - `PROX2AutoSwitch.ps1`
 - `config.json`
-- `svcl.exe`
+- (native Core Audio backend; no third-party audio tool)
 - `autoswitch.log`
 - `Toggle-AudioEnhancements.ps1`
 - `lib\AutoSwitchCore.psm1`

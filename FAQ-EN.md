@@ -39,7 +39,7 @@ In `LogitechGHub` mode the physical state becomes unknown. AutoSwitch should not
 
 ## What does Unknown mean?
 
-`Unknown` means the state is not trustworthy: `svcl` error, `Disabled` endpoint, unexpected state, G HUB failure, etc. The policy is **do not switch**.
+`Unknown` means the state is not trustworthy: a Core Audio read error, `Disabled` endpoint, unexpected state, G HUB failure, etc. The policy is **do not switch**.
 
 ## Why require two OFF readings?
 

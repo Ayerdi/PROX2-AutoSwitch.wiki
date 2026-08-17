@@ -59,7 +59,7 @@ Config reloaded (reconfigure).
 Output changed -> ...
 ```
 
-Si hay timeout, el diagnóstico moderno registra el último estado y los endpoints/IDs visibles en `svcl`.
+Si hay timeout, el diagnóstico moderno registra el último estado y los endpoints/IDs visibles en la enumeración de Core Audio.
 
 ## Si no cambia de salida
 
