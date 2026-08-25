@@ -2,18 +2,22 @@
 
 ## ¿Funciona solo con Logitech PRO X 2?
 
-No. Desde v1.2.0 existe `WindowsEndpoint`, que funciona con auriculares cuyo endpoint de salida de Windows refleja el estado físico. Se validó con un **Jabra Evolve 65** (`Active` al conectar, `Unplugged` al apagar).
+No. Soporta tres vías de detección. `WindowsEndpoint` funciona con auriculares cuyo endpoint de salida de Windows refleja el estado físico; se validó con un **Jabra Evolve 65** (`Active` al conectar, `Unplugged` al apagar).
 
-El PRO X 2 usa el fallback `LogitechGHub` porque Windows mantiene su endpoint visible incluso cuando el auricular físico está apagado.
+La **familia Logitech PRO X** (PRO X, PRO X 2, PRO X Wireless) usa el fallback `LogitechGHub` porque Windows mantiene su endpoint visible incluso cuando el auricular físico está apagado. El **Arctis Nova 5/5X** usa `SteelSeriesNova5`, leído directamente por HID.
 
 ## ¿Es universal para cualquier auricular inalámbrico?
 
 No se promete eso. Es compatible cuando:
 
 - Windows expone un cambio de estado útil, o
-- existe un provider específico soportado (actualmente PRO X 2 vía G HUB).
+- existe un provider específico soportado (actualmente la familia Logitech PRO X vía G HUB, y el Arctis Nova 5/5X de SteelSeries por HID).
 
 Si el wizard no puede demostrar un método compatible, no inventa uno.
+
+## ¿El Arctis Nova 5/5X necesita SteelSeries GG?
+
+No. AutoSwitch lee el estado físico del receptor por HID, así que no se requiere SteelSeries GG ni software de terceros.
 
 ## ¿Por qué Reconfigure tarda varios segundos?
 
@@ -22,8 +26,6 @@ Bluetooth/Core Audio puede tardar en reflejar `Active`/`Unplugged`, especialment
 ## ¿Puede cambiar el Item ID de mi auricular?
 
 Sí. Es un identificador local de Windows y no debe considerarse permanente. Puede cambiar tras drivers, reinstalación o recreación del endpoint Bluetooth.
-
-La v1.2.3 ya guarda el último ID observado durante Reconfigure. `main` añade hardening adicional: si desaparece el ID capturado, re-resuelve el endpoint Render por las columnas reales `Device Name` + `Name`, evitando confundir dos salidas del mismo dispositivo.
 
 ## ¿Puedo copiar config.json a otro PC?
 
@@ -57,4 +59,4 @@ Sí: bandeja → **Reconfigure...**. El wizard vuelve a seleccionar headset/fall
 
 ## ¿Qué versión debería usar?
 
-Para usuarios normales, la última release estable de GitHub. Si estás probando un fix que solo existe en `main`, revisa antes la sección **Unreleased** del CHANGELOG.
+Para usuarios normales, la última release estable de GitHub (actualmente v1.4.0).

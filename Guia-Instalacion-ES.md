@@ -1,7 +1,7 @@
 # Guía de instalación — Español
 
 <!-- autoswitch-v124-simple-flow:start -->
-## Instalación recomendada (v1.2.4+)
+## Instalación recomendada (v1.4.0+)
 
 1. Abre la última **GitHub Release** y descarga **`Audio-AutoSwitch.zip`**.
 2. Extrae el ZIP completo a una carpeta normal; no ejecutes archivos desde dentro del ZIP.
@@ -26,7 +26,7 @@ Ese bootstrap descarga la última release versionada y su checksum SHA-256, veri
 - Windows 10/11 x64.
 - PowerShell 5.1 o superior.
 - Internet durante la instalación (descarga los assets del instalador desde GitHub).
-- Para **PRO X 2 / LogitechGHub**: Logitech G HUB instalado, abierto y reconociendo el auricular.
+- Para la **familia Logitech PRO X / LogitechGHub**: Logitech G HUB instalado, abierto y reconociendo el auricular.
 - No hacen falta permisos de administrador para el funcionamiento normal. El cambio de Audio Enhancements sí muestra UAC.
 
 ## Instalación en un clic
@@ -53,9 +53,10 @@ El instalador lista únicamente endpoints de salida reales (`Type=Device`, `Dire
 2. Elige **FALLBACK** (por ejemplo, altavoces).
 3. Mantén el auricular encendido y sigue la prueba `ON → OFF → ON`.
 4. Si Windows refleja `Active ↔ Unplugged/ausente`, se configura `WindowsEndpoint`.
-5. Si Windows no refleja el apagado y confirmas que es un PRO X 2, el instalador intenta `LogitechGHub`.
-6. Se prueban de verdad ambos cambios de salida antes de terminar.
-7. Opcionalmente puedes deshabilitar Audio Enhancements del headset.
+5. Si Windows no refleja el apagado y confirmas que es de la familia Logitech PRO X, el instalador intenta `LogitechGHub`.
+6. Si el auricular es un Arctis Nova 5/5X, se configura `SteelSeriesNova5` (lectura por HID).
+7. Se prueban de verdad ambos cambios de salida antes de terminar.
+8. Opcionalmente puedes deshabilitar Audio Enhancements del headset.
 
 Si no se puede demostrar un método de detección compatible, **no instala una configuración dudosa**.
 
@@ -63,7 +64,7 @@ Si no se puede demostrar un método de detección compatible, **no instala una c
 
 Desde el icono de bandeja puedes cambiar headset/fallback sin reinstalar.
 
-El wizard vuelve a validar `ON → OFF → ON`. Bluetooth/Core Audio puede tardar varios segundos, por lo que las esperas son acotadas pero amplias. La release v1.2.3 introdujo polling y diagnóstico detallado; `main` añade hardening para reencontrar un endpoint Bluetooth recreado mediante sus columnas reales `Device Name` + `Name` y guardar el `Item ID` más reciente.
+El wizard vuelve a validar `ON → OFF → ON`. Bluetooth/Core Audio puede tardar varios segundos, por lo que las esperas son acotadas pero amplias.
 
 Si Reconfigure no puede demostrar un modo compatible, deja la configuración anterior intacta.
 

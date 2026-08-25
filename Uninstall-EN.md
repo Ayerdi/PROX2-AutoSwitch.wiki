@@ -1,7 +1,7 @@
 # Uninstall — English
 
 <!-- autoswitch-v124-simple-flow:start -->
-## Recommended uninstall (v1.2.4+)
+## Recommended uninstall (v1.4.0+)
 
 In the extracted release folder, double-click **`Uninstall.cmd`**.
 

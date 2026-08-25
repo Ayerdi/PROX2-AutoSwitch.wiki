@@ -1,7 +1,7 @@
 # Verificar funcionamiento — Español
 
 <!-- autoswitch-v124-simple-flow:start -->
-## Verificación recomendada (v1.2.4+)
+## Verificación recomendada (v1.4.0+)
 
 En la carpeta extraída de la release, haz doble clic en **`Verify.cmd`**. Es el lanzador recomendado para ejecutar los diagnósticos incluidos.
 
@@ -42,7 +42,7 @@ Después de cambiar headset o modo desde **Reconfigure...**:
 4. Pulsa **Exit**, vuelve a iniciar AutoSwitch y repite `OFF → ON`.
 5. Revisa `config.json`: el `DetectionMode` debe ser coherente (`WindowsEndpoint` o `LogitechGHub`).
 
-Este flujo se validó físicamente con **PRO X 2 → Jabra Evolve 65**, recarga del worker, reinicio y nuevo OFF/ON.
+Este flujo se validó físicamente con **familia PRO X → Jabra Evolve 65**, recarga del worker, reinicio y nuevo OFF/ON.
 
 ## Log en vivo
 
@@ -65,7 +65,7 @@ Si hay timeout, el diagnóstico moderno registra el último estado y los endpoin
 
 - Confirma que AutoSwitch está **Enabled** en la bandeja.
 - `WindowsEndpoint`: comprueba que Windows realmente cambia `Active ↔ Unplugged/ausente`.
-- PRO X 2: confirma que G HUB está abierto y reconoce el auricular.
+- Familia Logitech PRO X: confirma que G HUB está abierto y reconoce el auricular.
 - Ejecuta `Reconfigure...` si Windows ha recreado/cambiado el endpoint.
 - No edites GUIDs a mano salvo diagnóstico avanzado.
 
@@ -74,4 +74,4 @@ Si hay timeout, el diagnóstico moderno registra el último estado y los endpoin
 
 ![Real AutoSwitch tray menu](https://raw.githubusercontent.com/wiki/Ayerdi/PROX2-AutoSwitch/tray-menu.png)
 
-Ejemplo real con un Logitech PRO X 2 configurado. Los nombres del auricular y del fallback dependen de cada equipo.
+Ejemplo real con un Logitech PRO X configurado. Los nombres del auricular y del fallback dependen de cada equipo.

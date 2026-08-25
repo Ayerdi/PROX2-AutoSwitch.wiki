@@ -2,18 +2,22 @@
 
 ## Does it only work with Logitech PRO X 2?
 
-No. Since v1.2.0, `WindowsEndpoint` supports headsets whose Windows render endpoint reflects the physical state. It was validated with a **Jabra Evolve 65** (`Active` when connected, `Unplugged` when powered off).
+No. It supports three detection paths. `WindowsEndpoint` works with headsets whose Windows render endpoint reflects the physical state; it was validated with a **Jabra Evolve 65** (`Active` when connected, `Unplugged` when powered off).
 
-PRO X 2 uses the `LogitechGHub` fallback because Windows keeps its endpoint visible even while the physical headset is off.
+The Logitech **PRO X family** (PRO X, PRO X 2, PRO X Wireless) uses the `LogitechGHub` fallback because Windows keeps the endpoint visible even while the physical headset is off. The **Arctis Nova 5/5X** uses `SteelSeriesNova5`, read directly over HID.
 
 ## Is it universal for every wireless headset?
 
 No such guarantee is made. It works when:
 
 - Windows exposes a useful state transition, or
-- a supported device-specific provider exists (currently PRO X 2 through G HUB).
+- a supported device-specific provider exists (currently the Logitech PRO X family through G HUB, and SteelSeries Arctis Nova 5/5X through HID).
 
 If the wizard cannot prove a compatible method, it does not invent one.
+
+## Does the Arctis Nova 5/5X need SteelSeries GG?
+
+No. AutoSwitch reads the receiver's physical state over HID, so no SteelSeries GG or third-party software is required.
 
 ## Why can Reconfigure take several seconds?
 
@@ -22,8 +26,6 @@ Bluetooth/Core Audio can be slow to expose `Active`/`Unplugged`, especially afte
 ## Can my headset Item ID change?
 
 Yes. It is a machine-local Windows endpoint identifier, not a permanent device identity. Drivers, reinstallations or Bluetooth endpoint recreation can change it.
-
-Stable v1.2.3 already persists the latest ID observed during Reconfigure. Current `main` adds stricter hardening: if the captured ID disappears, it resolves the Render endpoint using the real `Device Name` + `Name` columns so two outputs from the same device are not confused.
 
 ## Can I copy config.json to another PC?
 
@@ -57,4 +59,4 @@ Yes: tray → **Reconfigure...**. It selects headset/fallback again, validates `
 
 ## Which version should I use?
 
-Normal users should use the latest stable GitHub release. If testing a fix that exists only on `main`, check the CHANGELOG **Unreleased** section first.
+Normal users should use the latest stable GitHub release (currently v1.4.0).

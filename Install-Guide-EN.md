@@ -1,7 +1,7 @@
 # Install guide — English
 
 <!-- autoswitch-v124-simple-flow:start -->
-## Recommended installation (v1.2.4+)
+## Recommended installation (v1.4.0+)
 
 1. Open the latest **GitHub Release** and download **`Audio-AutoSwitch.zip`**.
 2. Extract the complete ZIP to a normal folder; do not run files from inside the ZIP.
@@ -26,7 +26,7 @@ That bootstrap downloads the latest versioned release and its SHA-256 checksum, 
 - Windows 10/11 x64.
 - PowerShell 5.1 or newer.
 - Internet during installation (downloads the installer assets from GitHub).
-- For **PRO X 2 / LogitechGHub**: Logitech G HUB installed, open and recognizing the headset.
+- For the **Logitech PRO X family / LogitechGHub**: Logitech G HUB installed, open and recognizing the headset.
 - Normal runtime does not require administrator rights. The Audio Enhancements toggle uses one-off UAC elevation.
 
 ## One-click install
@@ -53,9 +53,10 @@ The installer lists real render endpoints only (`Type=Device`, `Direction=Render
 2. Pick the **FALLBACK** output (for example speakers).
 3. Keep the headset on and follow the `ON → OFF → ON` test.
 4. If Windows reflects `Active ↔ Unplugged/absent`, it configures `WindowsEndpoint`.
-5. If Windows cannot see the physical power-off and you confirm a PRO X 2, it tries `LogitechGHub`.
-6. It actually tests both output switches before finishing.
-7. You can optionally disable Audio Enhancements for the headset.
+5. If Windows cannot see the physical power-off and you confirm a Logitech PRO X family device, it tries `LogitechGHub`.
+6. If the headset is an Arctis Nova 5/5X, it configures `SteelSeriesNova5` (read over HID).
+7. It actually tests both output switches before finishing.
+8. You can optionally disable Audio Enhancements for the headset.
 
 If no compatible detection method can be proven, the installer **does not create a questionable setup**.
 
@@ -63,7 +64,7 @@ If no compatible detection method can be proven, the installer **does not create
 
 Use the tray icon to change headset/fallback without reinstalling.
 
-The wizard validates `ON → OFF → ON` again. Bluetooth/Core Audio can take several seconds, so waits are bounded but intentionally generous. Stable v1.2.3 added polling and detailed endpoint diagnostics; current `main` additionally hardens recreated Bluetooth endpoints by resolving the real `Device Name` + `Name` columns and persisting the newest `Item ID`.
+The wizard validates `ON → OFF → ON` again. Bluetooth/Core Audio can take several seconds, so waits are bounded but intentionally generous.
 
 If Reconfigure cannot prove a compatible detection mode, the previous configuration is left untouched.
 

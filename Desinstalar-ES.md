@@ -1,7 +1,7 @@
 # Desinstalar — Español
 
 <!-- autoswitch-v124-simple-flow:start -->
-## Desinstalación recomendada (v1.2.4+)
+## Desinstalación recomendada (v1.4.0+)
 
 En la carpeta extraída de la release, haz doble clic en **`Uninstall.cmd`**.
 

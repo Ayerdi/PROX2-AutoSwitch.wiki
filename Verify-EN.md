@@ -1,7 +1,7 @@
 # Verify operation — English
 
 <!-- autoswitch-v124-simple-flow:start -->
-## Recommended verification (v1.2.4+)
+## Recommended verification (v1.4.0+)
 
 In the extracted release folder, double-click **`Verify.cmd`**. This is the recommended launcher for the included diagnostics.
 
@@ -42,7 +42,7 @@ After changing headset/mode through **Reconfigure...**:
 4. Choose **Exit**, start AutoSwitch again and repeat `OFF → ON`.
 5. Inspect `config.json`: `DetectionMode` should match the selected path (`WindowsEndpoint` or `LogitechGHub`).
 
-This exact flow was hardware-validated with **PRO X 2 → Jabra Evolve 65**, worker config reload, process restart and another OFF/ON cycle.
+This exact flow was hardware-validated with **PRO X family → Jabra Evolve 65**, worker config reload, process restart and another OFF/ON cycle.
 
 ## Live log
 
@@ -65,7 +65,7 @@ On timeout, current diagnostics log the last observed state and the endpoints/ID
 
 - Confirm AutoSwitch is **Enabled** in the tray.
 - `WindowsEndpoint`: verify Windows really exposes `Active ↔ Unplugged/absent`.
-- PRO X 2: verify G HUB is open and recognizes the headset.
+- Logitech PRO X family: verify G HUB is open and recognizes the headset.
 - Run `Reconfigure...` if Windows recreated/changed the endpoint.
 - Do not hand-edit GUIDs except for advanced diagnostics.
 
@@ -74,4 +74,4 @@ On timeout, current diagnostics log the last observed state and the endpoints/ID
 
 ![Real AutoSwitch tray menu](https://raw.githubusercontent.com/wiki/Ayerdi/PROX2-AutoSwitch/tray-menu.png)
 
-Real example with a Logitech PRO X 2 configured. Headset and fallback names vary from system to system.
+Real example with a Logitech PRO X headset configured. Headset and fallback names vary from system to system.
