@@ -1,69 +1,33 @@
-# Audio AutoSwitch — Wiki
+# Audio AutoSwitch
 
-<!-- autoswitch-v124-simple-flow:start -->
-## Quick start / Inicio rápido (v1.4.0+)
+**Stable release: v1.5.0 · Windows 10/11 x64**
 
-**Recommended / Recomendado:** download `Audio-AutoSwitch.zip` from the latest GitHub Release, extract it to a normal folder, and double-click **`Install.cmd`**.
+Audio AutoSwitch changes the Windows default output automatically when a compatible wireless headset turns on or off, and provides tray controls for switching behavior and Windows Audio Enhancements.
 
-The same package also includes **`Verify.cmd`** for diagnostics and **`Uninstall.cmd`** for removal. The `.cmd` files are only small launchers; the actual logic remains in the PowerShell scripts included in the release.
+## Start here
 
-PowerShell users can still use the one-command bootstrap:
+- [[Installation]]
+- [[How-It-Works]]
+- [[Tray-and-Reconfiguration]]
+- [[Troubleshooting]]
+- [[FAQ]]
+- [[Inicio|Español]]
 
-```powershell
-powershell.exe -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/Ayerdi/PROX2-AutoSwitch/main/install.ps1 | iex"
-```
-<!-- autoswitch-v124-simple-flow:end -->
+## Detection modes
 
-Audio AutoSwitch automatically changes the Windows default audio output when a supported wireless headset connects or disconnects.
+**WindowsEndpoint** is the general path. It works when Windows exposes a useful connection-state transition for the headset endpoint, such as `Active ↔ Unplugged`.
 
-It supports three detection paths:
+**Logitech PRO X 2 (v1.5.0)** keeps the backward-compatible `LogitechGHub` config value but now reads the LIGHTSPEED receiver directly through Centurion HID (`046D:0AF7`, UsagePage `0xFFA0`). This restores ON/OFF detection after G HUB 2026.5.939708 stopped exposing the old battery route, and it also provides live battery percentage in the tray.
 
-- **WindowsEndpoint** — generic mode for headsets whose Windows render endpoint reflects the physical state (`Active` ↔ `Unplugged`/absent). Validated with a **Jabra Evolve 65**.
-- **LogitechGHub** — fallback for the **Logitech PRO X family** (PRO X, PRO X 2, PRO X Wireless), whose endpoint remains visible to Windows while the physical headset is off.
-- **SteelSeriesNova5** — reads the physical state of an **Arctis Nova 5/5X** directly over HID, with no SteelSeries GG or third-party software.
+**LogitechGHub** remains the device-specific fallback for other compatible Logitech headsets such as PRO X / PRO X Wireless when Windows keeps the endpoint `Active` while the physical headset is off.
 
-## Current versions
+**SteelSeriesNova5** reads the physical state of an Arctis Nova 5/5X directly over HID, with no SteelSeries GG or third-party software.
 
-- **Latest stable:** [v1.4.0](https://github.com/Ayerdi/PROX2-AutoSwitch/releases/tag/v1.4.0)
+An `Unknown` reading never changes the output, and disconnection requires consecutive OFF observations to avoid flapping.
 
-The stable v1.4.0 added the **SteelSeries Arctis Nova 5/5X** HID provider and generalized the G HUB path to the whole Logitech PRO X family (not only PRO X 2). v1.3.0 replaced the legacy third-party download with an in-process Windows Core Audio backend.
+## Resources
 
-## What you can do from the tray
-
-- See the configured headset and fallback output.
-- Pause/resume AutoSwitch.
-- **Reconfigure...** without reinstalling: choose another headset/fallback and re-detect the detection mode.
-- Enable/disable Windows Audio Enhancements for the configured headset (one-off UAC elevation).
-- Exit AutoSwitch.
-
-## Documentation
-
-### Español
-
-- [[Guía de instalación|Guia-Instalacion-ES]]
-- [[Verificar funcionamiento|Verificar-ES]]
-- [[Preguntas frecuentes|FAQ-ES]]
-- [[Seguridad|Seguridad-ES]]
-- [[Desinstalar|Desinstalar-ES]]
-
-### English
-
-- [[Install guide|Install-Guide-EN]]
-- [[Verify operation|Verify-EN]]
-- [[FAQ|FAQ-EN]]
-- [[Security|Security-EN]]
-- [[Uninstall|Uninstall-EN]]
-
-## Important model
-
-Windows audio `Item ID`s are **machine-local identifiers**, not portable configuration. They can change after reinstalling Windows/drivers or when Windows recreates a Bluetooth endpoint. Do not copy `config.json` between PCs.
-
-The G HUB `deviceId` is also volatile and is never persisted; the runtime resolves the current PRO X family headset by its display name.
-
-Project page: https://ayerdi.github.io/PROX2-AutoSwitch/
-
-## Tray menu / Menú de la bandeja
-
-![Real AutoSwitch tray menu](https://raw.githubusercontent.com/wiki/Ayerdi/PROX2-AutoSwitch/tray-menu.png)
-
-Real example with a Logitech PRO X headset configured. Device names vary by system. / Ejemplo real con un Logitech PRO X configurado. Los nombres de los dispositivos varían según el equipo.
+- [Repository](https://github.com/Ayerdi/PROX2-AutoSwitch)
+- [Website](https://ayerdi.github.io/PROX2-AutoSwitch/)
+- [Releases](https://github.com/Ayerdi/PROX2-AutoSwitch/releases)
+- [Security](https://github.com/Ayerdi/PROX2-AutoSwitch/security/policy)
